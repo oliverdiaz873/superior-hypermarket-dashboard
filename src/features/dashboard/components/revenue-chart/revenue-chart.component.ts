@@ -3,6 +3,7 @@ import { BaseChartDirective } from 'ng2-charts';
 import { Chart, registerables, type ChartOptions, type TooltipItem } from 'chart.js';
 
 import { ChartContainerComponent } from '@shared/components/chart-container/chart-container.component';
+import { formatCurrency } from '@core/utils/currency.util';
 import { CHART_COLORS } from '../../constants/dashboard.constants';
 import type { RevenueTrendPoint } from '../../models/dashboard.model';
 
@@ -42,8 +43,7 @@ export class RevenueChartComponent {
       legend: { display: false },
       tooltip: {
         callbacks: {
-          label: (ctx: TooltipItem<'line'>) =>
-            `RD$ ${Number(ctx.parsed.y ?? 0).toLocaleString('en-US')}`,
+          label: (ctx: TooltipItem<'line'>) => formatCurrency(Number(ctx.parsed.y ?? 0)),
         },
       },
     },

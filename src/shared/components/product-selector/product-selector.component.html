@@ -20,7 +20,7 @@
         <div class="product-selector__selected-info">
           <span class="product-selector__selected-name">{{ sel.name }}</span>
           <span class="product-selector__selected-meta">
-            {{ sel.sku }} · {{ sel.price }} DOP
+            {{ sel.sku }} · {{ formatPrice(sel.price) }}
             @if (sel.category) {
               · {{ sel.category.name }}
             }
@@ -170,7 +170,7 @@
                 <span class="product-selector__option-info">
                   <span class="product-selector__option-name">{{ product.name }}</span>
                   <span class="product-selector__option-meta">
-                    {{ product.sku }} · {{ product.price }} DOP
+                    {{ product.sku }} · {{ formatPrice(product.price) }}
                     @if (product.category) {
                       · {{ product.category.name }}
                     }

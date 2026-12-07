@@ -1,3 +1,5 @@
+import { formatCurrency } from '@core/utils/currency.util';
+
 export const OFFER_ACTIVE_FILTERS = ['all', 'active', 'inactive'] as const;
 
 export type OfferActiveFilter = (typeof OFFER_ACTIVE_FILTERS)[number];
@@ -15,8 +17,7 @@ export const getOfferDiscountPercentage = (offer: {
   return Math.round(((offer.originalPrice - offer.discountPrice) / offer.originalPrice) * 100);
 };
 
-export const formatPrice = (value: number): string =>
-  new Intl.NumberFormat('es-DO', { style: 'currency', currency: 'DOP' }).format(value);
+export const formatPrice = (value: number): string => formatCurrency(value);
 
 export const toLocalDatetimeInput = (value?: string | null): string => {
   if (!value) return '';
