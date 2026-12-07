@@ -13,5 +13,5 @@
 // -----------------------------------------------------------------------------
 export const environment = {
   production: true,
-  apiBaseUrl: '',
+  apiBaseUrl: '/api',
 } as const;
