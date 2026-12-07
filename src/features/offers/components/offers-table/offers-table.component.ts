@@ -9,12 +9,22 @@ import type {
   TableColumn,
 } from '@shared/models/table.model';
 
+import { formatDate } from '@core/utils/date.util';
+
 import type { Offer } from '../../models/offer.model';
 import { formatPrice, getOfferDiscountPercentage } from '../../constants/offer.constants';
 
+const formatOfferDate = (value: string): string =>
+  formatDate(value, 'es-DO', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
 const dateRange = (row: Offer): string => {
-  const start = new Date(row.startDate).toLocaleDateString();
-  const end = row.endDate ? new Date(row.endDate).toLocaleDateString() : 'sin fin';
+  const start = formatOfferDate(row.startDate);
+  const end = row.endDate ? formatOfferDate(row.endDate) : 'sin fin';
   return `${start} → ${end}`;
 };
 

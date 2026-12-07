@@ -3,6 +3,7 @@ import { BaseChartDirective } from 'ng2-charts';
 import { Chart, registerables, type ChartOptions, type TooltipItem } from 'chart.js';
 
 import { ChartContainerComponent } from '@shared/components/chart-container/chart-container.component';
+import { formatCurrency } from '@core/utils/currency.util';
 import { CHART_COLORS } from '../../constants/dashboard.constants';
 import type { CategorySalesStat } from '../../models/dashboard.model';
 
@@ -40,7 +41,7 @@ export class CategorySalesChartComponent {
       tooltip: {
         callbacks: {
           label: (ctx: TooltipItem<'doughnut'>) =>
-            `${ctx.label}: RD$ ${Number(ctx.raw ?? 0).toLocaleString('en-US')}`,
+            `${ctx.label}: ${formatCurrency(Number(ctx.raw ?? 0))}`,
         },
       },
     },

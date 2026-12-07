@@ -23,6 +23,7 @@ import {
 } from 'rxjs';
 
 import { ClickOutsideDirective } from '@shared/directives/click-outside/click-outside.directive';
+import { formatCurrency } from '@core/utils/currency.util';
 
 import { ProductsService } from '@features/products/services/products.service';
 import type { Product } from '@features/products/models/product.model';
@@ -142,6 +143,8 @@ export class ProductSelectorComponent {
       !this.isSearching() &&
       !this.searchErrorMessage(),
   );
+
+  protected readonly formatPrice = (value: number): string => formatCurrency(value);
 
   protected readonly listboxId =
     'product-selector-listbox-' + Math.random().toString(36).slice(2, 8);

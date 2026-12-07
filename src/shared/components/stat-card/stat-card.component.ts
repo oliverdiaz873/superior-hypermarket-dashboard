@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { NgClass } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 
+import { formatCurrency } from '@core/utils/currency.util';
+
 export type StatCardTone = 'brand' | 'success' | 'warning' | 'danger' | 'neutral';
 
 @Component({
@@ -23,11 +25,7 @@ export class StatCardComponent {
   protected readonly formattedValue = computed(() => {
     const value = this.value();
     if (this.unit() === 'RD$') {
-      return value.toLocaleString('en-US', {
-        style: 'currency',
-        currency: 'USD',
-        maximumFractionDigits: 2,
-      });
+      return formatCurrency(value);
     }
     return value.toLocaleString('en-US');
   });
