@@ -31,27 +31,11 @@ Este repositorio es el **Admin Application (panel administrativo)** del ecosiste
 **Hipermercado Superior**. Es el cliente de administración del sistema y consume la
 misma API REST central del backend que los storefronts públicos de clientes.
 
-```
-                    Hipermercado Superior Ecosystem
+El dashboard es una aplicación Angular CSR servida como sitio estático en Vercel y consume la API central del ecosistema. El diagrama siguiente muestra la arquitectura global del ecosistema en producción (Vercel, Render, MongoDB Atlas y Tigris), mantenida como fuente de verdad en `superior-hypermarket-infrastructure`:
 
-        superior-hypermarket-api
-                         Express REST API
-                                  |
-        -----------------------------------------------------------------
-        |                           |                            |
-        |                           |                            |
-superior-hypermarket-    superior-hypermarket-      superior-hypermarket-
-storefront-next          storefront-angular         dashboard
+![Diagrama de arquitectura de despliegue del ecosistema Hipermercado Superior](https://raw.githubusercontent.com/oliverdiaz873/superior-hypermarket-infrastructure/main/docs/architecture/deployment-architecture.svg)
 
-   Next.js Storefront         Angular Storefront      Angular Admin Dashboard
-      (Customer App)            (Customer App)              (Admin App)
-                                  |
-                                  ▼
-                             MongoDB
-
-                  superior-hypermarket-e2e (Playwright)
-                  E2E central que valida el ecosistema completo
-```
+[Consultar el diagrama original en el repositorio de infraestructura](https://github.com/oliverdiaz873/superior-hypermarket-infrastructure/blob/main/docs/architecture/deployment-architecture.svg)
 
 | Repository                              | Type              | Technology                        | Purpose                     |
 | --------------------------------------- | ----------------- | --------------------------------- | --------------------------- |
