@@ -9,6 +9,7 @@ export const API_ENDPOINTS = {
   inventoryMovements: '/inventory-movements',
   offers: '/offers',
   adminOffers: '/admin/offers',
+  adminBanners: '/admin/banners',
   orders: '/orders',
   adminOrders: '/admin/orders',
   customers: '/admin/customers',

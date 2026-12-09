@@ -51,6 +51,10 @@ export const routes: Routes = [
         loadChildren: () => import('@features/offers/offers.routes').then((m) => m.offersRoutes),
       },
       {
+        path: 'banners',
+        loadChildren: () => import('@features/banners/banners.routes').then((m) => m.bannersRoutes),
+      },
+      {
         path: 'customers',
         loadChildren: () =>
           import('@features/customers/customers.routes').then((m) => m.customersRoutes),

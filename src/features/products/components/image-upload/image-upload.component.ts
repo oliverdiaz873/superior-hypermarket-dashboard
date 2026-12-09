@@ -33,6 +33,8 @@ import {
 export class ImageUploadComponent implements OnDestroy {
   /** Imagen actual del producto (cruda, tal y como la devuelve el backend). */
   readonly initialImage = input<string | null>(null);
+  /** Si es `false`, no se muestra «Quitar imagen» ni se puede eliminar la actual. */
+  readonly removable = input<boolean>(true);
 
   readonly fileChange = output<File | null>();
   readonly removeChange = output<boolean>();
@@ -86,6 +88,7 @@ export class ImageUploadComponent implements OnDestroy {
   }
 
   protected onRemove(): void {
+    if (!this.removable()) return;
     this.revokeObjectUrl();
     this.selectedFile.set(null);
     this.error.set(null);
