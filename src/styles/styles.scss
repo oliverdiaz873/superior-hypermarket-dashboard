@@ -34,6 +34,17 @@
 // --- Angular Material (Material 3, tema mínimo) ---
 @use '@angular/material' as mat;
 
+// --- Fuentes locales Roboto ---
+@each $weight in (300, 400, 500, 600, 700) {
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('../assets/fonts/roboto-#{$weight}.woff2') format('woff2');
+  }
+}
+
 // --- Tokens del design system como CSS custom properties ----------------------
 // Estos `--hs-*` son el puente hacia Tailwind: `tailwind.css` los consume en su
 // bloque `@theme` (p. ej. `--color-brand-600: var(--hs-brand-600)`), de modo que
