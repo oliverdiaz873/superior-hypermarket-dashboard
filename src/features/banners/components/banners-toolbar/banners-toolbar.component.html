@@ -1,0 +1,28 @@
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <div class="flex flex-wrap items-center gap-3">
+    <app-search-input placeholder="Buscar por nombre…" (searchChange)="onSearch($event)" />
+    <app-filter-select
+      label="Estado"
+      [options]="statusOptions"
+      [value]="store.statusFilter()"
+      allLabel="Todos"
+      (valueChange)="onStatus($event)"
+    />
+  </div>
+
+  <div class="flex items-center gap-2">
+    <button
+      mat-icon-button
+      type="button"
+      (click)="store.refresh()"
+      matTooltip="Recargar banners"
+      aria-label="Recargar banners"
+    >
+      <mat-icon>refresh</mat-icon>
+    </button>
+    <button type="button" class="hs-btn hs-btn--primary" (click)="createClicked.emit()">
+      <mat-icon class="!text-base">add</mat-icon>
+      <span>Crear banner</span>
+    </button>
+  </div>
+</div>

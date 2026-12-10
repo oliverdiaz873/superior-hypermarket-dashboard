@@ -1,0 +1,14 @@
+.git
+.gitignore
+node_modules
+dist
+.angular
+coverage
+test-results
+playwright-report
+*.log
+.env
+.env.*
+!.env.example
+Dockerfile
+.dockerignore

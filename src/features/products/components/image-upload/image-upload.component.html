@@ -19,9 +19,11 @@
           <button type="button" class="btn-upload" (click)="openFilePicker()">
             Cambiar imagen
           </button>
-          <button type="button" class="btn-upload btn-upload--danger" (click)="onRemove()">
-            Quitar imagen
-          </button>
+          @if (removable()) {
+            <button type="button" class="btn-upload btn-upload--danger" (click)="onRemove()">
+              Quitar imagen
+            </button>
+          }
         </div>
       </div>
     </div>

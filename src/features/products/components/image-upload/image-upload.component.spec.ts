@@ -97,6 +97,35 @@ describe('ImageUploadComponent', () => {
     expect(remove).toBe(true);
   });
 
+  it('con removable=false oculta «Quitar imagen» y onRemove no hace nada', () => {
+    fixture.componentRef.setInput('removable', false);
+    fixture.componentRef.setInput('initialImage', 'products/bebidas/coca-cola.avif');
+    fixture.detectChanges();
+
+    const buttons = Array.from(
+      fixture.nativeElement.querySelectorAll('button'),
+    ) as HTMLButtonElement[];
+    expect(buttons.some((b) => b.textContent?.includes('Quitar imagen'))).toBe(false);
+    expect(buttons.some((b) => b.textContent?.includes('Cambiar imagen'))).toBe(true);
+
+    let remove: boolean | undefined;
+    component.removeChange.subscribe((r) => (remove = r));
+    (component as unknown as { onRemove(): void }).onRemove();
+    expect(remove).toBeUndefined();
+    // La preview sigue visible.
+    expect(fixture.nativeElement.querySelector('img')).not.toBeNull();
+  });
+
+  it('con removable=true (defecto) muestra «Quitar imagen»', () => {
+    fixture.componentRef.setInput('initialImage', 'products/bebidas/coca-cola.avif');
+    fixture.detectChanges();
+
+    const buttons = Array.from(
+      fixture.nativeElement.querySelectorAll('button'),
+    ) as HTMLButtonElement[];
+    expect(buttons.some((b) => b.textContent?.includes('Quitar imagen'))).toBe(true);
+  });
+
   it('maneja un archivo soltado (drop)', () => {
     let emitted: File | null | undefined;
     component.fileChange.subscribe((f) => (emitted = f));

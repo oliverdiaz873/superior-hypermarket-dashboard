@@ -1,0 +1,61 @@
+<div class="overflow-hidden rounded-lg border border-border bg-surface">
+  <app-data-table
+    [columns]="columns"
+    [rows]="items()"
+    [loading]="loading()"
+    [actions]="actions"
+    [selectable]="false"
+    (actionClicked)="onAction($event)"
+  >
+    <ng-template #bannerCell let-row>
+      <div class="flex items-center gap-3">
+        <span
+          class="relative block h-12 w-20 shrink-0 overflow-hidden rounded-md border border-border bg-surface-alt"
+        >
+          @if (resolveImage(row.imageDesktopUrl); as imageUrl) {
+            <img [ngSrc]="imageUrl" [alt]="imageAlt(row)" fill class="object-cover" />
+          } @else {
+            <span class="grid size-full place-items-center text-muted" aria-hidden="true">
+              <mat-icon>image_not_supported</mat-icon>
+            </span>
+          }
+        </span>
+        <div class="min-w-0">
+          <p class="truncate text-sm font-medium text-neutral-900 dark:text-neutral-100">
+            {{ row.name }}
+          </p>
+          <p class="truncate text-xs text-muted">{{ row.linkUrl || 'Sin enlace' }}</p>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template #imagesCell let-row>
+      <div class="flex items-center gap-2">
+        <span
+          class="inline-flex items-center gap-1 text-xs"
+          [class.text-emerald-600]="row.imageDesktopKey"
+          [class.text-muted]="!row.imageDesktopKey"
+          matTooltip="Imagen de escritorio"
+        >
+          <mat-icon class="!text-base">desktop_windows</mat-icon>
+          <span class="sr-only">Escritorio</span>
+        </span>
+        <span
+          class="inline-flex items-center gap-1 text-xs"
+          [class.text-emerald-600]="row.imageMobileKey"
+          [class.text-muted]="!row.imageMobileKey"
+          matTooltip="Imagen móvil"
+        >
+          <mat-icon class="!text-base">smartphone</mat-icon>
+          <span class="sr-only">Móvil</span>
+        </span>
+      </div>
+    </ng-template>
+
+    <div class="flex flex-col items-center justify-center gap-2 py-10 text-center">
+      <mat-icon class="text-4xl text-muted">view_carousel</mat-icon>
+      <p class="text-sm font-medium text-neutral-800 dark:text-neutral-200">{{ emptyTitle }}</p>
+      <p class="text-sm text-muted">{{ emptyMessage }}</p>
+    </div>
+  </app-data-table>
+</div>

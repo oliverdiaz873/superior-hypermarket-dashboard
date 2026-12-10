@@ -1,0 +1,78 @@
+<div class="flex h-full flex-col gap-5 p-4 sm:p-6">
+  <app-page-header title="Banners" subtitle="Gestión del carrusel publicitario" />
+
+  @if (!loading()) {
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <app-stat-card
+        title="Total"
+        [value]="store.stats().total"
+        icon="view_carousel"
+        tone="brand"
+      />
+      <app-stat-card
+        title="Activos"
+        [value]="store.stats().published"
+        icon="check_circle"
+        tone="success"
+      />
+      <app-stat-card
+        title="No publicados"
+        [value]="store.stats().unpublished"
+        icon="pause_circle"
+        tone="warning"
+      />
+    </div>
+    <app-banners-toolbar (createClicked)="onCreate()" />
+  }
+
+  @if (loading()) {
+    <div class="grid min-h-64 place-items-center rounded-lg border border-border bg-surface">
+      <div class="flex items-center gap-3 text-muted">
+        <div
+          class="size-6 animate-spin rounded-full border-2 border-border border-t-brand-600"
+        ></div>
+        <span class="text-sm">Cargando banners…</span>
+      </div>
+    </div>
+  } @else if (showError()) {
+    <div
+      class="flex min-h-64 items-center justify-center rounded-lg border border-border bg-surface"
+    >
+      <app-empty-state
+        icon="error_outline"
+        title="No se pudieron cargar los banners"
+        [message]="store.error() ?? ''"
+      >
+        <button
+          type="button"
+          class="rounded-md bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700"
+          (click)="retry()"
+        >
+          Reintentar
+        </button>
+      </app-empty-state>
+    </div>
+  } @else if (showTable()) {
+    <app-banners-table
+      [items]="store.filteredItems()"
+      [allItems]="store.items()"
+      [loading]="store.isLoading()"
+      [reordering]="store.isReordering()"
+      (actionClicked)="onAction($event)"
+    />
+  } @else {
+    <div
+      class="flex min-h-64 items-center justify-center rounded-lg border border-border bg-surface"
+    >
+      <app-empty-state icon="view_carousel" [title]="emptyTitle()" [message]="emptyMessage()">
+        <button
+          type="button"
+          class="rounded-md bg-brand-600 px-3 py-2 text-sm text-white hover:bg-brand-700"
+          (click)="onCreate()"
+        >
+          Crear banner
+        </button>
+      </app-empty-state>
+    </div>
+  }
+</div>
